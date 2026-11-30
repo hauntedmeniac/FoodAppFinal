@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import styles from "./FoodDetail.module.css";
 
 export default function FoodDetail({ foodId }) {
   {
@@ -7,12 +8,19 @@ export default function FoodDetail({ foodId }) {
      */
   }
   const [food, setfood] = useState({});
+  const measures = Object.entries(food)
+    .filter(
+      ([key, value]) => key.startsWith("strMeasure") && value.trim() !== "",
+    )
+    .map(([key, value]) => value);
   const ingredients = Object.entries(food)
     .filter(
       ([key, value]) => key.startsWith("strIngredient") && value.trim() !== "",
     )
     .map(([key, value]) => value);
-
+  const instructions = food.strInstructions
+    ? food.strInstructions.split(/\r?\n/).filter((step) => step.trim() !== "")
+    : [];
   const URL = `https://www.themealdb.com/api/json/v1/1/lookup.php`; //https://api.spoonacular.com/recipes/${foodId}/information
   // const API_KEY = "cd3f3fbf056b4bbaa1ca95c0401e1d3c";
 
@@ -30,9 +38,9 @@ export default function FoodDetail({ foodId }) {
   }, [foodId]);
   return (
     <div>
-      <div>
-        <h1> {food.strMeal}</h1>
-        <img src={food.strMealThumb} />
+      <div className={styles.recipecard}>
+        <h1 className={styles.recipename}> {food.strMeal}</h1>
+        <img className={styles.foodimage}src={food.strMealThumb} />
         <div>
           {/*  
   making this as a comment because im not on sponacular
@@ -55,31 +63,59 @@ export default function FoodDetail({ foodId }) {
           {food.priceperserving /100}
         </span>
         </div> */}
-        <div>
-          <span>
-            <strong> Date Added {food.dateModified}</strong>
-          </span>
-          <span> Area Eaten {food.strArea} </span>
-          <span> Area of Origin {food.strCountry} </span>
-          <span> category {food.strCategory} </span>
+        <div className={styles.recipedetails} >
+         <div>
+          <ol>
+        <li> 
+            <strong> Date Added </strong>
+         </li>
+        <li>   <strong> Area Eaten  </strong> </li>
+        <li>    <strong> Area of Origin  </strong>   </li>
+         <li>  <strong> category  </strong>  </li>
+          <li>  <strong> Video  </strong>  </li>
+          </ol>
+          </div>
+          <div>
+  <ul>
+        <li>  <span >
+            {food.dateModified}
+          </span> </li>
+        <li>  <span>  {food.strArea} </span> </li>
+        <li>  <span>  {food.strCountry} </span> </li>
+         <li> <span>   {food.strCategory} </span> </li>
+          <li> <span><a href={food.strYoutube}> Watch On Youtube </a> </span> </li>
+          </ul>
+          </div>
+        </div>
 
-          <span> {food.strYoutube} </span>
+        <div className={styles.ingredients}>
+          <div className={styles.ingredient}>
+            <h3> Ingredient</h3>
+            <ol className={styles.ingredientlist}>
+              {ingredients.map((ingredient, index) => (
+                <li key={index}>{ingredient}</li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.quantity}>
+            <h3> Quantity </h3>
+            <ul className={styles.measurelist}>
+              {measures.map((measure, index) => (
+                <li key={index}>{measure}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className={styles.instructions}>
+          <h2> Instructions </h2>
+          <ol>
+            {instructions.map((step, index) => (
+              <li key={index}>{step}</li>
+            ))}
+          </ol>
         </div>
       </div>
-      <div>
-        <h2> Instructions </h2>
-        <h3>
-          {" "}
-          <strong> {food.strInstructions} </strong>
-        </h3>
-      </div>
-      <div>
-        <ul>
-          {ingredients.map((ingredient, index) => (
-            <li key={index}>{ingredient}</li>
-          ))}
-        </ul>
-      </div>
+
       {/*
       <div>
     <h2> Instructions </h2>
