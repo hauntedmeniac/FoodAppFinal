@@ -1,9 +1,9 @@
-.recipename{
+.recipename {
   padding: 20px;
   fontsize: 24px;
-  margin-bottom:10px;
+  margin-bottom: 10px;
 }
-.recipedetails{
+.recipedetails {
   justify-content: space-between;
   align-items: centre;
   padding: 10px;
@@ -12,9 +12,8 @@
   background-color: #111642;
   border-radius: 20px;
   box-shadow: 0 1px 2px #e78f8f;
-
 }
-.foodimage{
+.foodimage {
   border-radius: 20px;
   height: auto;
   margin: 20px;
@@ -44,7 +43,7 @@
   margin: 10px;
   text-align: center;
   box-shadow: 0 1px 1px #e78f8f;
-   border-radius: 20px;
+  border-radius: 20px;
 }
 .quantity {
   background-color: #0e2912;
@@ -62,9 +61,9 @@
 .ingredientlist {
   text-align: left;
 }
-.instructions{
-    box-shadow: 0 1px 1px #e78f8f;
- padding: 20px;
+.instructions {
+  box-shadow: 0 1px 1px #e78f8f;
+  padding: 20px;
   margin: 10px;
-   border-radius: 20px;
+  border-radius: 20px;
 }

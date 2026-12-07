@@ -8,13 +8,13 @@ export default function FoodDetail({ foodId }) {
      */
   }
   const [food, setfood] = useState({});
- 
+
   const ingredients = Object.entries(food)
     .filter(
       ([key, value]) => key.startsWith("strIngredient") && value.trim() !== "",
     )
-    .map(([key, value]) => value); 
-    const measures = Object.entries(food)
+    .map(([key, value]) => value);
+  const measures = Object.entries(food)
     .filter(
       ([key, value]) => key.startsWith("strMeasure") && value.trim() !== "",
     )
@@ -41,7 +41,7 @@ export default function FoodDetail({ foodId }) {
     <div>
       <div className={styles.recipecard}>
         <h1 className={styles.recipename}> {food.strMeal}</h1>
-        <img className={styles.foodimage}src={food.strMealThumb} />
+        <img className={styles.foodimage} src={food.strMealThumb} />
         <div>
           {/*  
   making this as a comment because im not on sponacular
@@ -64,40 +64,67 @@ export default function FoodDetail({ foodId }) {
           {food.priceperserving /100}
         </span>
         </div> */}
-        <div className={styles.recipedetails} >
-         <div>
-          <ol>
-        <li> 
-            <strong> Date Added </strong>
-         </li>
-        <li>   <strong> Area Eaten  </strong> </li>
-        <li>    <strong> Area of Origin  </strong>   </li>
-         <li>  <strong> category  </strong>  </li>
-          <li>  <strong> Video  </strong>  </li>
-          </ol>
+        <div className={styles.recipedetails}>
+          <div>
+            <ol>
+              <li>
+                <strong> Date Added </strong>
+              </li>
+              <li>
+                {" "}
+                <strong> Area Eaten </strong>{" "}
+              </li>
+              <li>
+                {" "}
+                <strong> Area of Origin </strong>{" "}
+              </li>
+              <li>
+                {" "}
+                <strong> category </strong>{" "}
+              </li>
+              <li>
+                {" "}
+                <strong> Video </strong>{" "}
+              </li>
+            </ol>
           </div>
           <div>
-  <ul>
-        <li>  <span >
-            {food.dateModified}
-          </span> </li>
-        <li>  <span>  {food.strArea} </span> </li>
-        <li>  <span>  {food.strCountry} </span> </li>
-         <li> <span>   {food.strCategory} </span> </li>
-          <li> <span><a href={food.strYoutube}> Watch On Youtube </a> </span> </li>
-          </ul>
+            <ul>
+              <li>
+                {" "}
+                <span>{food.dateModified}</span>{" "}
+              </li>
+              <li>
+                {" "}
+                <span> {food.strArea} </span>{" "}
+              </li>
+              <li>
+                {" "}
+                <span> {food.strCountry} </span>{" "}
+              </li>
+              <li>
+                {" "}
+                <span> {food.strCategory} </span>{" "}
+              </li>
+              <li>
+                {" "}
+                <span>
+                  <a href={food.strYoutube}> Watch On Youtube </a>{" "}
+                </span>{" "}
+              </li>
+            </ul>
           </div>
         </div>
 
-<ItemList ingredients={ingredients} measures={measures} />
-       
-          {/* 
+        <ItemList ingredients={ingredients} measures={measures} />
+
+        {/* 
           <div>
           <h2> Ingredients </h2>
          <ItemList food={food} isloading ={isloading} />
           </div>
           */}
-          
+
         <div className={styles.instructions}>
           <h2> Instructions </h2>
           <ol>
