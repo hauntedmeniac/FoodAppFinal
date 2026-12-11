@@ -1,12 +1,17 @@
 import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Homepage from "./Pages/Homepage.jsx";
-import Dashboard from "./Pages/Dashboard.jsx";
-import Pagenotfound from "./Pages/Pagenotfound.jsx";
-import Nav from "./Nav.jsx";
-import Settings from "./Pages/Settings.jsx";
-import Profile from "./Pages/Profile.jsx";
-import Products from "./Pages/Products.jsx";
+import { createContext, useState } from "react";
+import Checkout from "./Checkout";
+import Login from "./Login";
+import { Userprovider } from "./context/Usercontext.jsx";
+
+//import { BrowserRouter, Routes, Route } from "react-router-dom";
+//import Homepage from "./Pages/Homepage.jsx";
+//import Dashboard from "./Pages/Dashboard.jsx";
+//import Pagenotfound from "./Pages/Pagenotfound.jsx";
+//import Nav from "./Nav.jsx";
+//import Settings from "./Pages/Settings.jsx";
+//import Profile from "./Pages/Profile.jsx";
+//import Products from "./Pages/Products.jsx";
 //import Usereducer1 from "./Usereducer1";
 //import Usereducer2 from "./Usereducer2";
 //import Usereducer3 from "./Usereducer3";
@@ -21,8 +26,19 @@ import Products from "./Pages/Products.jsx";
 // </>
 function App() {
   return (
-    <BrowserRouter>
-    <Nav/>
+    <div>
+      <Userprovider>
+        <Login />
+        {/* <input
+          type="text"
+          value={user}
+          onChange={(e) => setuser(e.target.value)}
+        /> */}
+        <Checkout />
+      </Userprovider>
+
+      {/* <BrowserRouter>
+    <Nav/> 
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/Products/:id" element={<Products />} />
@@ -32,7 +48,8 @@ function App() {
         </Route>
         <Route path="*" element={<Pagenotfound />} />
       </Routes>
-    </BrowserRouter>
+    </BrowserRouter> */}
+    </div>
   );
 }
 export default App;
